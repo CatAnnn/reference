@@ -1,0 +1,304 @@
+
+===== PAGE 7 =====
+5584 IEEE INTERNET OF THINGS JOURNAL, VOL. 11, NO. 4, 15 FEBRUARY 2024
+TABLE II
+SELECTED FEATURES OF TWOTESTING SMART CYBER –PHYSICAL GRIDSYSTEM
+Fig. 4. Training and testing results of the proposed SecFedSA method in terms of SA accuracy and loss for case 1. (a) Local SA model trained via MLP;(b) local SA model trained via LSTM; and (c) local SA model trained via CNN.
+TABLE III
+H
+YPERPARAMETERS SETTING OF ML-B ASED SA M ETHODS
+UNDER DIFFERENT CASES
+with or without DP mechanism, between server and clients.
+The labels used for local ML-based SA methods are the sameas the FL-based SA methods. For the best SA performance
+and fair comparison, all the ML-based SA models have been
+well trained and the hyperparameters have been fine-tuned
+to avoid underfitting and overfitting. It is very important for
+the ML-based SA models to fine-tuning the hyperparameters.The way to find the optimal hyperparameters is a popular
+and important ML research area. We apply the 5-fold cross
+validation over the training data for all cases. The hyper-parameters are tuned via varying one hyperparameter while
+keeping others fixed during the validation process. Severalhyperparameters under three different cases are set as listed in
+Table III.
+To study the performance of ML-based SA methods, the
+confusion matrix is used, including true positive, true negative,false positive, and false negative [42]. For the SA problem
+in smart cyber–physical grids, the most significant concept is
+the number of false positive cases, which means that insecurecases are misclassified as secure cases, leading to cascading
+failures or even wide-spread blackouts. Therefore, based on
+false positive index, four relevant indices are utilized as [43],
+including F1-score, precision, specificity, and accuracy. The
+larger the value of these four indices means the more excellentSA performance.
+C. Training and Testing Performance of SecFedSA
+The training and testing performances of the proposed
+SecFedSA method, in terms of SA accuracy and loss, underthe three different cases are shown in Figs. 4–6, respectively.
+For each case, three popular ML algorithms are applied to
+train the local ML-based SA models in each client, including
+MLP, LSTM, and CNN. The proposed SecFedSA method can
+be applied at the offline stage. For the real-time measurements,the SecFedSA method can be directly utilized for testing, and
+can also be used for incremental existing model. Therefore, it
+is available for real-time SA.
+It can be observed that though with the different hyperpa-
+rameters and different cases, the proposed SecFedSA method
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 8 =====
+REN et al.: SecFedSA: A SECURE DIFFERENTIAL-PRIV ACY-BASED FEDERATED LEARNING APPROACH 5585
+Fig. 5. Training and testing results of the proposed SecFedSA method in terms of SA accuracy and loss for case 2. (a) Local SA model trained via MLP;
+(b) local SA model trained via LSTM; and (c) local SA model trained via CNN.
+Fig. 6. Training and testing results of the proposed SecFedSA method in terms of SA accuracy and loss for case 3. (a) Local SA model trained via MLP;
+(b) local SA model trained via LSTM; and (c) local SA model trained via CNN.
+TABLE IV
+AVERAGE SA P ERFORMANCES OF DIFFERENT ML-B ASED DSA M ETHODS UNDER THREE DIFFERENT CASES
+can always maintain high-SA accuracy, achieving the test-
+ing SA accuracy around 98.00%. Besides, the loss for all
+cases with different ML algorithms can tend to converge,demonstrating the effectiveness and feasibility of the proposed
+SecFedSA method.
+D. Comparisons Results
+The proposed SecFedSA method achieves the best
+performance in terms of SA accuracy and loss for both training
+and testing processes. In order to verify the superiority of theproposed SecFedSA method, the average SA performance of
+the proposed SecFedSA method is compared to local ML-
+based SA methods (including DT, ELM, RVFL, MLP, CNN,and LSTM) only trained via local SA database in each client
+and FL-based SA method without DP.
+The comparison results of different SA methods are listed in
+Table IVand shown in Fig. 7. It can be observed that the FL-
+based SA methods always achieve better SA performance than
+local ML-based SA methods. The proposed SecFedSA methodachieves slightly lower SA performance compared with the
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 9 =====
+5586 IEEE INTERNET OF THINGS JOURNAL, VOL. 11, NO. 4, 15 FEBRUARY 2024
+Fig. 7. Testing results of SA accuracy for different methods under three different cases.
+FL-based SA method without DP. It demonstrates that the
+SA accuracy of the proposed SecFedSA method can achieveimproved privacy preservation without sacrificing too much
+SA accuracy.
+VI. C
+ONCLUSIONS AND FUTURE WORK
+In this article, we proposed SecFedSA based on FL and DP
+mechanism to address the limitations of centralized ML-based
+smart cyber–physical grid SA approaches. It can aggregate
+the DP-enhanced local SA model parameters trained on localsystem operating data to predict and estimate the system stabil-
+ity status and to optimize the whole systems in a decentralized
+fashion. More importantly, system failure in other areas willnot affect the operation of the local data analytics. Besides,
+in order to protect the privacy of the SA operating data
+owned by distributed nodes, a Gaussian mechanism with the
+tight mathematical proof is utilized to provide the formal DP
+guarantee.
+Experimental evaluations have shown their effectiveness,
+feasibility, privacy preservation capability, and excellent
+SA performance on the benchmark IEEE New England10-machine 39-bus system and the large-scale synthetic
+Illinois 49-machine 200-bus system. The proposed SecFedSA
+method is also suitable for other safety-critical power engi-neering problems.
+In practice, there is a tradeoff between the SA accuracy
+and privacy-preserving level for secure FL-based method withDP mechanism. When the privacy-preserving level is higher,
+the SA accuracy within the satisfactory requirement is lower.
+Based on such tradeoff, we can select the more secure dis-tributed data-driven SA models. As for how to quantify the
+privacy-preserving level for FL-based SA method, how to
+balance above mentioned tradeoff, and how to choose the
+most suitable FL-based SA models, we will design suitable
+strategies according to the practical smart cyber–physical girdrequirements in future works.
+R
+EFERENCES
+[1] P. Kundur et al., “Definition and classification of power system stability
+IEEE/CIGRE joint task force on stability terms and definitions,” IEEE
+Trans. Power Syst. , vol. 19, no. 3, pp. 1387–1401, Aug. 2004.[2] N. Hatziargyriou et al., “Definition and classification of power system
+stability–revisited & extended,” IEEE Trans. Power Syst. , vol. 36, no. 4,
+pp. 3271–3281, Jul. 2021.
+[3] Y . Xu, Y . Zhang, Z. Y . Dong, and R. Zhang, Intelligent Systems
+for Stability Assessment and Control of Smart Power Grids: SecurityAnalysis, Optimization, and Knowledge Discovery . Boca Raton, FL,
+USA: CRC Press, 2020.
+[4] L. Duchesne, E. Karangelos, and L. Wehenkel, “Recent developments
+in machine learning for energy systems reliability management,” Proc.
+IEEE , vol. 108, no. 9, pp. 1656–1676, Sep. 2020.
+[5] Y . Xu, M. Yin, Z. Y . Dong, R. Zhang, D. J. Hill, and Y . Zhang, “Robust
+dispatch of high wind power-penetrated power systems against tran-
+sient instability,” IEEE Trans. Power Syst. , vol. 33, no. 1, pp. 174–186,
+Jan. 2018.
+[6] W. Y . B. Lim et al., “Federated learning in mobile edge networks: A
+comprehensive survey,” IEEE Commun. Surveys Tuts. , vol. 22, no. 3,
+pp. 2031–2063, 3rd Quart., 2020.
+[7] C. Ren, T. Wang, H. Yu, Y . Xu, and Z. Y . Dong, “EFedDSA:
+An efficient differential privacy-based horizontal federated learning
+approach for smart grid dynamic security assessment,” IEEE J. Emerg.
+Sel. Top. Circuits Syst. , vol. 13, no. 3, pp. 817–828, Sep. 2023,
+doi: 10.1109/JETCAS.2023.3293253 .
+[8] L. Wehenkel, Automatic Learning Techniques in Power Systems .
+Norwell, MA, USA: Kluwer, 1998.
+[9] Z. Y . Dong, Y . Xu, P. Zhang, and K. P. Wong, “Using IS to assess an
+electric power system’s real-time stability,” IEEE Intell. Syst. , vol. 28,
+no. 4, pp. 60–66, Jul./Aug. 2013.
+[10] M. Khodayar, G. Liu, J. Wang, and M. E. Khodayar, “Deep learning in
+power systems research: A review,” CSEE J. Power Energy Syst. ,v o l .7 ,
+no. 2, pp. 209–220, Mar. 2021, doi: 10.17775/CSEEJPES.2020.02700 .
+[11] Y . Zhang, Y . Xu, Z. Y . Dong, and R. Zhang, “A hierarchical self-adaptive
+data-analytics method for real-time power system short-term voltage sta-
+bility assessment,” IEEE Trans. Ind. Informat. , vol. 15, no. 1, pp. 74–84,
+Jan. 2019.
+[12] C. Ren, Y . Xu, and Y . Zhang, “A hybrid randomized learning system for
+temporal-adaptive voltage stability assessment of power systems,” IEEE
+Trans. Ind. Informat. , vol. 16, no. 6, pp. 3675–3684, Jun. 2020.
+[13] Y . Zhang, Y . Xu, Z. Y . Dong, Z. Xu, and K. P. Wong, “Intelligent
+early warning of power system dynamic insecurity risk: Toward optimalaccuracy-earliness tradeoff,” IEEE Trans. Ind. Informat. , vol. 13, no. 5,
+pp. 2544–2554, Oct. 2017.
+[14] S. M. Ashraf, A. Gupta, D. K. Choudhary, and S. Chakrabarti, “V oltage
+stability monitoring of power systems using reduced network and artifi-
+cial neural network,” Int. J. Elect. Power Energy Syst. , vol. 87, pp. 43–51,
+May 2017.
+[15] H. Mohammadi and M. Dehghani, “PMU based voltage security assess-
+ment of power systems exploiting principal component analysis anddecision trees,” Int. J. Elect. Power Energy Syst. , vol. 64, pp. 655–663,
+Jan. 2015.
+[16] H. Suprême et al., “Development of new predictors based on the concept
+of center of power for transient and dynamic instability detection,” IEEE
+Trans. Smart Grid , vol. 9, no. 4, pp. 3605–3615, Jul. 2018.
+[17] C. Liu and C. L. Bak, “An accurate online dynamic security assessment
+scheme based on random forest,” Energies , vol. 11, no. 7, p. 1914, 2018.
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 10 =====
+REN et al.: SecFedSA: A SECURE DIFFERENTIAL-PRIV ACY-BASED FEDERATED LEARNING APPROACH 5587
+[18] I. Konstantelos et al., “Implementation of a massively parallel dynamic
+security assessment platform for large-scale grids,” IEEE Trans. Smart
+Grid , vol. 8, no. 3, pp. 1417–1426, May 2017.
+[19] J. L. Cremer, I. Konstantelos, and G. Strbac, “From optimization-based
+machine learning to interpretable security rules for operation,” IEEE
+Trans. Power Syst. , vol. 34, no. 5, pp. 3826–3836, Sep. 2019.
+[20] Y . LeCun, Y . Bengio, and G. Hinton, “Deep learning,” Nature , vol. 521,
+no. 7553, pp. 436–444, 2015.
+[21] J. J. Yu, D. J. Hill, A. Y . Lam, J. Gu, and V . O. Li, “Intelligent time-
+adaptive transient stability assessment system,” IEEE Trans. Power Syst. ,
+vol. 33, no. 1, pp. 1049–1058, Jan. 2018.
+[22] L. Zheng, W. Hu, K. Hou, X. Xu, and G. Shao, “Real-time transient
+stability assessment based on deep recurrent neural network,” in Proc.
+IEEE Innovat. Smart Grid Technol.-Asia (ISGT-Asia) , 2017, pp. 1–5.
+[23] M. Barati, “Faster than real-time prediction of disruptions in power
+grids using PMU: Gated recurrent unit approach,” in Proc. IEEE Power
+Energy Soc. Innov. Smart Grid Technol. Conf. , 2019, pp. 1–5.
+[24] A. Gupta, G. Gurrala, and P. S. Sastry, “Instability prediction in power
+systems using recurrent neural networks,” in Proc. Int. Joint Conf. Artif.
+Intell. (IJCAI) , 2017, pp. 1795–1801.
+[25] Y . Zhou, Q. Guo, H. Sun, Z. Yu, J. Wu, and L. Hao, “A novel data-driven
+approach for transient stability prediction of power systems considering
+the operational variability,” Int. J. Elect. Power Energy Syst. , vol. 107,
+pp. 379–394, May 2019.
+[26] R. Zhang, J. Wu, Y . Xu, B. Li, and M. Shao, “A hierarchical self-
+adaptive method for post-disturbance transient stability assessment of
+power systems using an integrated CNN-based ensemble classifier,”Energies , vol. 12, no. 17, p. 3217, 2019.
+[27] R. Yan, G. Geng, Q. Jiang, and Y . Li, “Fast transient stability batch
+assessment using cascaded convolutional neural networks,” IEEE Trans.
+Power Syst. , vol. 34, no. 4, pp. 2802–2813, Jul. 2019.
+[28] J.-M. H. Arteaga, F. Hancharou, F. Thams, and S. Chatzivasileiadis,
+“Deep learning for power system security assessment,” in Proc. 13th
+IEEE PowerTech , 2019, pp. 1–6.
+[29] C. Ren and Y . Xu, “A fully data-driven method based on generative
+adversarial networks for power system dynamic security assessment withmissing data,” IEEE Trans. Power Syst. , vol. 34, no. 6, pp. 5044–5052,
+Nov. 2019.
+[30] Q. Yang, Y . Liu, T. Chen, and Y . Tong, “Federated machine learning:
+Concept and applications,” ACM Trans. Intell. Syst. Technol. , vol. 10,
+no. 2, p. 12, 2019.
+[31] T. Li, A. K. Sahu, A. Talwalkar, and V . Smith, “Federated learning:
+Challenges, methods, and future directions,” IEEE Signal Process. Mag. ,
+vol. 37, no. 3, pp. 50–60, May 2020.
+[32] H. B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y. Arcas,
+“Communication-efficient learning of deep networks from decentralized
+data,” in Proc. Conf. Artif. Intell. Statist. , 2017, pp. 1–10.
+[33] K. Chaudhuri, C. Monteleoni, and A. D. Sarwate, “Differentially pri-
+vate empirical risk minimization,” J. Mach. Learn. Res. , vol. 12,
+pp. 1069–1109, Mar. 2011.
+[34] C. Dwork and A. Roth, “The algorithmic foundations of differential
+privacy,” Found. Trends
+/circleRTheor. Comput. Sci. , vol. 9, pp. 211–407,
+Aug. 2014.
+[35] N. Phan, X. Wu, H. Hu, and D. Dou, “Adaptive Laplace mechanism:
+Differential privacy preservation in deep learning,” in Proc. IEEE Int.
+Conf. Data Min. (ICDM) , 2017, pp. 385–394.
+[36] J. Konecný, H. B. McMahan, F. X. Yu, P. Richtárik, A. T. Suresh, and
+D. Bacon, “Federated learning: Strategies for improving communicationefficiency,” 2016, arXiv:1610.05492 .
+[37] K. Wei et al., “Federated learning with differential privacy: Algorithms
+and performance analysis,” IEEE Trans. Inf. Forensics Security , vol. 15,
+pp. 3454–3469, 2020.
+[38] M. Abadi et al., “Deep learning with differential privacy,” in Proc. ACM
+SIGSAC Conf. Comput. Commun. Security , 2016, pp. 308–318.
+[39] A. B. Birchfield, T. Xu, K. M. Gegner, K. S. Shetye, and T. J. Overbye,
+“Grid structural characteristics as validation criteria for syntheticnetworks,” IEEE Trans. Power Syst. , vol. 32, no. 4, pp. 3258–3265,
+Jul. 2017.
+[40] Transient Security Assessment Tool User Manual , Powertech Labs Inc.,
+Surrey, BC, Canada, 2013.
+[41] Y . Xu, Z. Y . Dong, J. H. Zhao, P. Zhang, and K. Po Wong, “A reli-
+able intelligent system for real-time dynamic security assessment ofpower systems,” IEEE Trans. Power Syst. , vol. 27, no. 3, pp. 1253–1263,
+Aug. 2012.[42] S. V . Stehman, “Selecting and interpreting measures of thematic clas-
+sification accuracy,” Remote Sens. Environ. , vol. 62, no. 1, pp. 77–89,
+1997.
+[43] D. Powers, “Evaluation: From precision, recall and F-measure to ROC,
+informedness, markedness and correlation,” J. Mach. Learn. Technol. ,
+vol. 2, no. 1, pp. 37–63, 2011.
+Chao Ren (Member, IEEE) received the B.E.
+degree from the School of Computer Science andTechnology, Nanjing University of Aeronautics andAstronautics, Nanjing, China, in July 2017, and
+the Ph.D. degree from Interdisciplinary Graduate
+School, Nanyang Technological University,Singapore, in March 2022.
+He is currently a Wallenberg-NTU Presidential
+Postdoctoral Fellow with the School of Electrical
+and Electronic Engineering, Nanyang TechnologicalUniversity. His research interests include machine
+learning, data-analytics, and their applications to smart grid.
+Dr. Ren won several programming contests awards, including the
+Champion of Chinese Software Cup, the NeurIPS Competition, and theGolden Award of International College Student “Internet +” Competition.
+Han Yu (Senior Member, IEEE) received the
+Ph.D. degree from the School of Computer Scienceand Engineering, Nanyang Technological University(NTU), Singapore, in 2014.
+He is a Nanyang Assistant Professor with the
+School of Computer Science and Engineering,Nanyang Technological University. He has publishedmore than 150 research papers and book chapters in
+leading international conferences and journals. He is
+a coauthor of the book Federated Learning ,t h efi r s t
+monograph on the topic of federated learning. His
+research focuses on federated learning and algorithmic fairness.
+Dr. Yu held the prestigious Lee Kuan Yew Post-Doctoral Fellowship from
+2015 to 2018. His research works have won multiple awards from conferencesand journals.
+Rudai Yan (Member, IEEE) received the B.E.
+degree in electrical engineering from Xi’an JiaotongUniversity, Xi’an, China, in 2019. He is cur-rently pursuing the Ph.D. degree with the School
+of Electrical and Electronic Engineering, Nanyang
+Technological University, Singapore.
+His research interests include distributed control
+and optimization in microgrids, and data analytics
+in the control and operation of power systems.
+Qiaoqiao Li (Member, IEEE) received the B.E.
+degree in electrical engineering from North China
+Electric Power University, Beijing, China, in 2018,
+and the Ph.D. degree from the School of Electricaland Electronic Engineering, Nanyang TechnologicalUniversity (NTU), Singapore, in 2023.
+She is currently a Research Fellow with the
+School of Electrical and Electronic Engineering,NTU. Her research interests include power systemstability and control, and intelligent system applica-
+tions to power engineering.
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 11 =====
+5588 IEEE INTERNET OF THINGS JOURNAL, VOL. 11, NO. 4, 15 FEBRUARY 2024
+Yan Xu (Senior Member, IEEE) received the B.E.
+and M.E. degrees from the South China Universityof Technology, Guangzhou, China, in 2008 and2011, respectively, and the Ph.D. degree from The
+University of Newcastle, Callaghan, NSW, Australia,
+in 2013.
+He is currently an Associate Professor with the
+School of Electrical and Electronic Engineering and
+a Cluster Director with Energy Research Institute,
+Nanyang Technological University. His researchinterests include power system stability and control,
+microgrid, and data-analytics for smart grid applications.
+Dr. Xu is an Editor for several international journals, including IEEE
+T
+RANSACTIONS ON POWER SYSTEMS and IEEE T RANSACTIONS ON
+SMART GRID. He is also serving as the Chairman for IEEE Power and Energy
+Society Singapore Chapter.
+Dusit Niyato (Fellow, IEEE) received the B.Eng.
+degree from King Mongkuts Institute of TechnologyLadkrabang, Bangkok, Thailand, in 1999, and the
+Ph.D. degree in electrical and computer engineering
+from the University of Manitoba, Winnipeg, MB,Canada, in 2008.
+He is currently a Professor with the School
+of Computer Science and Engineering, Nanyang
+Technological University, Singapore. His researchinterests include sustainability, edge intelligence,
+decentralized machine learning, and incentive
+mechanism design.
+Zhao Yang Dong (Fellow, IEEE) received the Ph.D.
+degree in electrical engineering from the Universityof Sydney, Sydney, NSW, Australia, in 1999.
+He is currently with Nanyang Technological
+University, Singapore. His previous roles include
+SHARP Professor and the Director of the DigitalGrid Futures Institute, University of New SouthWales Sydney, Sydney; and the Ausgrid Chair and
+the Director of the Ausgrid Centre for Intelligent
+Electricity Networks providing support for the SmartGrid, Smart City National Demonstration Project.
+His research interests include smart grid, smart cities, power system planning
+and stability, renewable energy systems, electricity market, and computationalmethods for power engineering applications.
+Prof. Dong has served/is serving as an editor for a number of IEEE
+transactions and IET journals.
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 

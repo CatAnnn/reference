@@ -1,0 +1,370 @@
+
+===== PAGE 5 =====
+5582 IEEE INTERNET OF THINGS JOURNAL, VOL. 11, NO. 4, 15 FEBRUARY 2024
+Algorithm 1: Proposed SecFedSA Method
+Input: Nclients with the SA data set Dn=
+{(xn,i,yn,i)}|Dn|
+i=1at the nth client, n=1,2,..., N,
+the learning rate η, total communication rounds
+T, DP parameters (/epsilon1n,δn)for all Nclients.
+Output: Trained Proposed SecFedSA model θT
+G.
+1Initialize: Set the initial global weight parameters θ0
+Gfor
+server, t=0.
+2The server broadcasts θ0
+GandTto all Nclients.
+3fort=1toTdo
+//local training process
+4 forn=1toNdo in parallel
+5 Update the local gradients as ∇θt
+GLfn(fn(xn,i),yn,i)
+6 Update the local weight parameters θt+1
+nby
+Eq.(7).
+7 Add noise to θt+1
+nas the noised local weight
+parameters/tildewidestθt+1
+nvia Eq. (8).
+8 Calculate noise scale σnaccording to Eq. (19).
+9 Upload the noised local parameters/tildewidestθt+1
+nto server.
+10 end for
+//global SA model aggregation
+11 Calculate the global model weight parameters θt+1
+G
+by Eq. (9).
+12 The server broadcasts θt+1
+Gto all Nclients
+//local testing process
+13 forn=1toNdo in parallel
+14 Test the global model weight parameters θt+1
+G
+with local SA data Dn.
+15 end for
+16 t←t+1
+17end for
+by(10) with learning rate η
+/Delta1s=η
+|Dn||Dn|/summationdisplay
+i=1max
+Dn,i,D/prime
+n,i∈X/vextenddouble/vextenddouble/vextenddouble∇θt
+GLfn/parenleftbig
+fn/parenleftbig
+Dn,i;θt
+G/parenrightbig/parenrightbig
+−∇θt
+GLfn/parenleftbig
+fn/parenleftbig
+D/prime
+n,i;θt
+G/parenrightbig/parenrightbig/vextenddouble/vextenddouble/vextenddouble≤2η
+|Dn|.(10)
+Lemma 2 (Moment Generating Function ϕ(τ) [37]):
+According to [38], using Gaussian mechanism, the moment
+generating function ϕ(τ) can be expressed by (11) with
+sensitivity /Delta1s.
+ϕ(τ)/definesmax/parenleftBigg
+(τ+1)/parenleftBigg
+eτ/Delta1s2
+2σ2n−1/parenrightBigg/parenrightBigg
+. (11)
+According to Lemma 2, assuming ([τ/Delta1s2]/[2σ2
+n])/lessmuch
+1f o r τ∈[1,T],ϕ(τ) can be approximately set as
+([τ(τ+1)/Delta1s2]/[2σ2
+n]). Meanwhile, according to the sensitiv-
+ity/Delta1sin Lemma 1, the sensitivity /Delta1scan be approximately
+set as (2η/|Dn|). Therefore, after Tcommunication rounds,
+the moment ϕT(τ)can be calculated as
+ϕT(τ)≤T/summationdisplay
+t=1ϕ(τ,σ n)=2τ(τ+1)Tη2
+σ2n|Dn|2. (12)Substituting the tail bound by moments [38] into (12),w e
+have
+δn=minτexp/parenleftBigg
+2τ(τ+1)Tη2
+σ2n|Dn|2−τ/epsilon1n/parenrightBigg
+. (13)
+Then, (13) can be rewritten as
+δn=minτexp⎧
+⎨
+⎩2Tη2
+σ2n|Dn|2⎡
+⎣/parenleftBigg
+/epsilon1nσ2
+n|Dn|2
+4Tη2−τ−0.5/parenrightBigg2
+−/parenleftBigg
+/epsilon1nσ2
+n|Dn|2
+4Tη2−0.5/parenrightBigg2⎤
+⎦⎫
+⎬
+⎭. (14)
+With the assumption that
+τ=/epsilon1nσ2
+n|Dn|2
+4Tη2−0.5. (15)
+Equation (16) can be obtained as
+ln/parenleftbigg1
+δn/parenrightbigg
+≤2Tη2
+σ2n|Dn|2/parenleftBigg
+/epsilon1nσ2
+n|Dn|2
+4Tη2−0.5/parenrightBigg2
+=Tη2
+2σ2
+n|Dn|2+/epsilon12
+nσ2
+n|Dn|2
+8Tη2−/epsilon1n
+2. (16)
+Hence, due to δn∈(0,1),(17) can be obtained from (13)
+2τ(τ+1)Tη2
+σ2n|Dn|2−τ/epsilon1n<0. (17)
+According to (16) and (17),l n(1/δn)can be further
+bounded as
+ln/parenleftbigg1
+δn/parenrightbigg
+</epsilon12
+nσ2
+n|Dn|2
+8Tη2−/epsilon1n
+4</epsilon12
+nσ2
+n|Dn|2
+8Tη2. (18)
+Therefore, the noise variation σ2
+nof Gaussian mechanism
+in the proposed SecFedSA method is bounded as
+σ2
+n=8Tη2ln/parenleftBig
+1
+δn/parenrightBig
+/epsilon12n|Dn|2. (19)
+Furthermore, in order to guarantee DP in the proposed
+SecFedSA method, the added noise level should satisfy (19).
+Besides, it can be observed that the value of the noise levelσ
+nis determined by: 1) total communication rounds T;2 )t h e
+learning rate η; 3) the amount of data Dn; and 4) DP parame-
+ters(/epsilon1n,δn)for all nth client. For strong privacy preservation,
+higher values of the noise level σnis required, which in turn
+requires higher T,ηand the lower (/epsilon1n,δn)and|Dn|value.
+However, higher σnvalues reduce the global SA model accu-
+racy. In practice, the learning rate ηis usually set to a small
+value or fixed value, which has a little effect on the finalresults. Therefore, the client can adjust the other four factors
+to control the performance-privacy tradeoff.
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 6 =====
+REN et al.: SecFedSA: A SECURE DIFFERENTIAL-PRIV ACY-BASED FEDERATED LEARNING APPROACH 5583
+TABLE I
+DATABASE DESCRIPTIONS
+Fig. 2. IEEE New England 10-machine 39-bus testing system.
+Fig. 3. Synthetic Illinois 49-machine 200-bus testing system.
+V. E XPERIMENTAL EVA L UAT I O N
+To investigate the effectiveness and feasibility of the
+proposed SecFedSA method, we design experiments based on
+the benchmark IEEE New England 10-machine 39-bus system
+and the relatively large-scale synthetic Illinois 49-machine200-bus system. The former one is illustrated in Fig. 2and
+the latter one is illustrated in Fig. 3. Circles represent gener-
+ators and rectangles represent loads. There are 49 generators,
+200 buses, and 245 branches for the relatively synthetic Illinois
+system, which is geographically situated in the central regionof Illinois, USA. It applies a 230 and 115-kV transmission
+network to serve a load that roughly mimics the actual popu-
+lation of its geographic footprint. The relevant description ofthe Illinois 49-machine 200-bus system was provided in [39]
+in detail. It is similar to actual transmission system models,without modeling any actual lines. Three different cases with
+different databases are tested as described in Table I.
+The experimental evaluations are conducted on a computer
+with an Intel Xeon W-2133 CPU@3.6-GHz, 16-GB RAM
+and GPU with NVIDIA GeForce GTX 1080. The simula-
+tion results consider the rotor angle stability criterion. Alldatabases are simulated by TDS through the Transient Security
+Assessment Tool (TSAT) software [40], and the proposed
+SecFedSA method is implemented in the Python with Pytorch
+framework.
+A. Data Set Division
+The detailed descriptions for the generated database and the
+number of secure and insecure instances for three cases are
+s h o w ni nT a b l e I. During the data set division process, the
+samples with their corresponding stability status are generated
+by the Monte Carlo method [30]. In this way, the system can
+sample the uncertain power variations for each bus under theload demand level. Three cases are independently generated
+by randomly varying load levels for three cases. For case 1,
+8 severe N-1 three-phase short-circuit bus faults are simulatedwith the load level between 0.8–1.2 of its base value using
+TSAT for the IEEE New England 10-machine 39-bus system.
+For cases 2 and 3, with the load level between 0.5–1.5 of itsbase value using TSAT, 21 severe N-1 three-phase short-circuit
+bus faults are simulated for two testing system, respectively.
+Table IIlists the detailed number of the selected significant
+features via operating variables for two testing systems. There
+are 92 branch related features and 136 bus related features for
+the benchmark IEEE New England 10-machine 39-bus system,while there are 490 branch related features and 714 bus related
+features for the Illinois 49-machine 200-bus system. Since the
+simulation results consider the rotor angle stability criterion,
+it will be labeled as unstable if the maximum rotor angle sep-
+aration is larger than 360
+◦[41], and vice versa. Based on the
+previous studies and experience, there are randomly selected
+70% of instances to train the ML-based SA models, and the
+remaining 30% of instances are regarded as testing data fordifferent cases.
+B. Hyperparameters Setting and Evaluation Indices
+Note that all the training and testing results with dif-
+ferent fault settings for different cases are the average SA
+performance in terms of SA accuracy and loss. There are two
+types of ML-based SA methods for comparison: 1) the localML-based SA methods only trained on the local SA database
+in each client and 2) the distributed FL-based SA methods,
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 7 =====
+5584 IEEE INTERNET OF THINGS JOURNAL, VOL. 11, NO. 4, 15 FEBRUARY 2024
+TABLE II
+SELECTED FEATURES OF TWOTESTING SMART CYBER –PHYSICAL GRIDSYSTEM
+Fig. 4. Training and testing results of the proposed SecFedSA method in terms of SA accuracy and loss for case 1. (a) Local SA model trained via MLP;(b) local SA model trained via LSTM; and (c) local SA model trained via CNN.
+TABLE III
+H
+YPERPARAMETERS SETTING OF ML-B ASED SA M ETHODS
+UNDER DIFFERENT CASES
+with or without DP mechanism, between server and clients.
+The labels used for local ML-based SA methods are the sameas the FL-based SA methods. For the best SA performance
+and fair comparison, all the ML-based SA models have been
+well trained and the hyperparameters have been fine-tuned
+to avoid underfitting and overfitting. It is very important for
+the ML-based SA models to fine-tuning the hyperparameters.The way to find the optimal hyperparameters is a popular
+and important ML research area. We apply the 5-fold cross
+validation over the training data for all cases. The hyper-parameters are tuned via varying one hyperparameter while
+keeping others fixed during the validation process. Severalhyperparameters under three different cases are set as listed in
+Table III.
+To study the performance of ML-based SA methods, the
+confusion matrix is used, including true positive, true negative,false positive, and false negative [42]. For the SA problem
+in smart cyber–physical grids, the most significant concept is
+the number of false positive cases, which means that insecurecases are misclassified as secure cases, leading to cascading
+failures or even wide-spread blackouts. Therefore, based on
+false positive index, four relevant indices are utilized as [43],
+including F1-score, precision, specificity, and accuracy. The
+larger the value of these four indices means the more excellentSA performance.
+C. Training and Testing Performance of SecFedSA
+The training and testing performances of the proposed
+SecFedSA method, in terms of SA accuracy and loss, underthe three different cases are shown in Figs. 4–6, respectively.
+For each case, three popular ML algorithms are applied to
+train the local ML-based SA models in each client, including
+MLP, LSTM, and CNN. The proposed SecFedSA method can
+be applied at the offline stage. For the real-time measurements,the SecFedSA method can be directly utilized for testing, and
+can also be used for incremental existing model. Therefore, it
+is available for real-time SA.
+It can be observed that though with the different hyperpa-
+rameters and different cases, the proposed SecFedSA method
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 8 =====
+REN et al.: SecFedSA: A SECURE DIFFERENTIAL-PRIV ACY-BASED FEDERATED LEARNING APPROACH 5585
+Fig. 5. Training and testing results of the proposed SecFedSA method in terms of SA accuracy and loss for case 2. (a) Local SA model trained via MLP;
+(b) local SA model trained via LSTM; and (c) local SA model trained via CNN.
+Fig. 6. Training and testing results of the proposed SecFedSA method in terms of SA accuracy and loss for case 3. (a) Local SA model trained via MLP;
+(b) local SA model trained via LSTM; and (c) local SA model trained via CNN.
+TABLE IV
+AVERAGE SA P ERFORMANCES OF DIFFERENT ML-B ASED DSA M ETHODS UNDER THREE DIFFERENT CASES
+can always maintain high-SA accuracy, achieving the test-
+ing SA accuracy around 98.00%. Besides, the loss for all
+cases with different ML algorithms can tend to converge,demonstrating the effectiveness and feasibility of the proposed
+SecFedSA method.
+D. Comparisons Results
+The proposed SecFedSA method achieves the best
+performance in terms of SA accuracy and loss for both training
+and testing processes. In order to verify the superiority of theproposed SecFedSA method, the average SA performance of
+the proposed SecFedSA method is compared to local ML-
+based SA methods (including DT, ELM, RVFL, MLP, CNN,and LSTM) only trained via local SA database in each client
+and FL-based SA method without DP.
+The comparison results of different SA methods are listed in
+Table IVand shown in Fig. 7. It can be observed that the FL-
+based SA methods always achieve better SA performance than
+local ML-based SA methods. The proposed SecFedSA methodachieves slightly lower SA performance compared with the
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 9 =====
+5586 IEEE INTERNET OF THINGS JOURNAL, VOL. 11, NO. 4, 15 FEBRUARY 2024
+Fig. 7. Testing results of SA accuracy for different methods under three different cases.
+FL-based SA method without DP. It demonstrates that the
+SA accuracy of the proposed SecFedSA method can achieveimproved privacy preservation without sacrificing too much
+SA accuracy.
+VI. C
+ONCLUSIONS AND FUTURE WORK
+In this article, we proposed SecFedSA based on FL and DP
+mechanism to address the limitations of centralized ML-based
+smart cyber–physical grid SA approaches. It can aggregate
+the DP-enhanced local SA model parameters trained on localsystem operating data to predict and estimate the system stabil-
+ity status and to optimize the whole systems in a decentralized
+fashion. More importantly, system failure in other areas willnot affect the operation of the local data analytics. Besides,
+in order to protect the privacy of the SA operating data
+owned by distributed nodes, a Gaussian mechanism with the
+tight mathematical proof is utilized to provide the formal DP
+guarantee.
+Experimental evaluations have shown their effectiveness,
+feasibility, privacy preservation capability, and excellent
+SA performance on the benchmark IEEE New England10-machine 39-bus system and the large-scale synthetic
+Illinois 49-machine 200-bus system. The proposed SecFedSA
+method is also suitable for other safety-critical power engi-neering problems.
+In practice, there is a tradeoff between the SA accuracy
+and privacy-preserving level for secure FL-based method withDP mechanism. When the privacy-preserving level is higher,
+the SA accuracy within the satisfactory requirement is lower.
+Based on such tradeoff, we can select the more secure dis-tributed data-driven SA models. As for how to quantify the
+privacy-preserving level for FL-based SA method, how to
+balance above mentioned tradeoff, and how to choose the
+most suitable FL-based SA models, we will design suitable
+strategies according to the practical smart cyber–physical girdrequirements in future works.
+R
+EFERENCES
+[1] P. Kundur et al., “Definition and classification of power system stability
+IEEE/CIGRE joint task force on stability terms and definitions,” IEEE
+Trans. Power Syst. , vol. 19, no. 3, pp. 1387–1401, Aug. 2004.[2] N. Hatziargyriou et al., “Definition and classification of power system
+stability–revisited & extended,” IEEE Trans. Power Syst. , vol. 36, no. 4,
+pp. 3271–3281, Jul. 2021.
+[3] Y . Xu, Y . Zhang, Z. Y . Dong, and R. Zhang, Intelligent Systems
+for Stability Assessment and Control of Smart Power Grids: SecurityAnalysis, Optimization, and Knowledge Discovery . Boca Raton, FL,
+USA: CRC Press, 2020.
+[4] L. Duchesne, E. Karangelos, and L. Wehenkel, “Recent developments
+in machine learning for energy systems reliability management,” Proc.
+IEEE , vol. 108, no. 9, pp. 1656–1676, Sep. 2020.
+[5] Y . Xu, M. Yin, Z. Y . Dong, R. Zhang, D. J. Hill, and Y . Zhang, “Robust
+dispatch of high wind power-penetrated power systems against tran-
+sient instability,” IEEE Trans. Power Syst. , vol. 33, no. 1, pp. 174–186,
+Jan. 2018.
+[6] W. Y . B. Lim et al., “Federated learning in mobile edge networks: A
+comprehensive survey,” IEEE Commun. Surveys Tuts. , vol. 22, no. 3,
+pp. 2031–2063, 3rd Quart., 2020.
+[7] C. Ren, T. Wang, H. Yu, Y . Xu, and Z. Y . Dong, “EFedDSA:
+An efficient differential privacy-based horizontal federated learning
+approach for smart grid dynamic security assessment,” IEEE J. Emerg.
+Sel. Top. Circuits Syst. , vol. 13, no. 3, pp. 817–828, Sep. 2023,
+doi: 10.1109/JETCAS.2023.3293253 .
+[8] L. Wehenkel, Automatic Learning Techniques in Power Systems .
+Norwell, MA, USA: Kluwer, 1998.
+[9] Z. Y . Dong, Y . Xu, P. Zhang, and K. P. Wong, “Using IS to assess an
+electric power system’s real-time stability,” IEEE Intell. Syst. , vol. 28,
+no. 4, pp. 60–66, Jul./Aug. 2013.
+[10] M. Khodayar, G. Liu, J. Wang, and M. E. Khodayar, “Deep learning in
+power systems research: A review,” CSEE J. Power Energy Syst. ,v o l .7 ,
+no. 2, pp. 209–220, Mar. 2021, doi: 10.17775/CSEEJPES.2020.02700 .
+[11] Y . Zhang, Y . Xu, Z. Y . Dong, and R. Zhang, “A hierarchical self-adaptive
+data-analytics method for real-time power system short-term voltage sta-
+bility assessment,” IEEE Trans. Ind. Informat. , vol. 15, no. 1, pp. 74–84,
+Jan. 2019.
+[12] C. Ren, Y . Xu, and Y . Zhang, “A hybrid randomized learning system for
+temporal-adaptive voltage stability assessment of power systems,” IEEE
+Trans. Ind. Informat. , vol. 16, no. 6, pp. 3675–3684, Jun. 2020.
+[13] Y . Zhang, Y . Xu, Z. Y . Dong, Z. Xu, and K. P. Wong, “Intelligent
+early warning of power system dynamic insecurity risk: Toward optimalaccuracy-earliness tradeoff,” IEEE Trans. Ind. Informat. , vol. 13, no. 5,
+pp. 2544–2554, Oct. 2017.
+[14] S. M. Ashraf, A. Gupta, D. K. Choudhary, and S. Chakrabarti, “V oltage
+stability monitoring of power systems using reduced network and artifi-
+cial neural network,” Int. J. Elect. Power Energy Syst. , vol. 87, pp. 43–51,
+May 2017.
+[15] H. Mohammadi and M. Dehghani, “PMU based voltage security assess-
+ment of power systems exploiting principal component analysis anddecision trees,” Int. J. Elect. Power Energy Syst. , vol. 64, pp. 655–663,
+Jan. 2015.
+[16] H. Suprême et al., “Development of new predictors based on the concept
+of center of power for transient and dynamic instability detection,” IEEE
+Trans. Smart Grid , vol. 9, no. 4, pp. 3605–3615, Jul. 2018.
+[17] C. Liu and C. L. Bak, “An accurate online dynamic security assessment
+scheme based on random forest,” Energies , vol. 11, no. 7, p. 1914, 2018.
+Authorized licensed use limited to: Donghua University. Downloaded on December 14,2025 at 12:35:02 UTC from IEEE Xplore.  Restrictions apply. 

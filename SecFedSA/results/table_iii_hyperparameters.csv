@@ -1,0 +1,13 @@
+Parameter,Value
+Number of Clients (N),4
+Communication Rounds (T),50
+Local Epochs (E),5
+Batch Size (B),64
+Learning Rate (η),0.005
+Train/Test Split,70%/30%
+MLP Hidden Layers,"[128, 64, 32]"
+LSTM Hidden Size,64
+CNN Channels,"[32, 64]"
+DP Epsilon (ε),1.0
+DP Delta (δ),1e-05
+DP Clip Norm,1.0

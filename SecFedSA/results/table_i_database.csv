@@ -1,0 +1,4 @@
+Case,Testing System,N-1 Faults,Load Range,Total Samples
+Case 1,"IEEE 39-bus, 8 faults, load 0.8-1.2",8,0.8-1.2,4800
+Case 2,"IEEE 39-bus, 21 faults, load 0.5-1.5",21,0.5-1.5,10500
+Case 3,"Illinois 200-bus, 21 faults, load 0.5-1.5",21,0.5-1.5,10500
